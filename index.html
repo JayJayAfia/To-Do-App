@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Todo App</title>
+    <!-- Use specific font weights from Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Tasks</h1>
+            <p id="date-display"></p>
+        </header>
+        
+        <form id="todo-form">
+            <div class="input-wrapper">
+                <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off">
+                <button type="submit" id="add-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </form>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div class="todo-list-container">
+            <ul id="todo-list">
+                <!-- Todo items will be injected here JS -->
+            </ul>
+            
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fas fa-clipboard-check"></i>
+                <p>All caught up!</p>
+            </div>
+        </div>
+
+        <footer>
+            <span id="items-left">0 items left</span>
+            <button id="clear-completed">Clear Completed</button>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
